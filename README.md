@@ -56,9 +56,20 @@ cc -O2 -o independent independent.c && ./independent
 
 - The case k = 2n/3 exactly is not settled. Both yes- and no-instances exist there, so this part of the conjecture stays open.
 - The bound is a worst case. The matching found need not be the best one for a given instance.
-- The proof is on paper and not formally verified. The programs check small cases only.
+- The existence proof is on paper and not formally verified. Lean covers only the parts named below. The programs check
+  small cases only.
 - Proofs, programs and text were produced with heavy use of AI systems. There was no human review and no journal review.
   There were exactly two independent AI reviews, each of which re-derived the proof. The first also revised the text.
+
+## Partial Lean proof
+
+Lean proves the lower bound: for every n except 2 there is an instance in which every matching can be improved for at least
+floor(2n/3) people at once. It proves the value 0 for n = 2. It also proves that a certificate of the stated kind guarantees at
+most floor(2n/3) gains. It does **not** prove that every instance has such a certificate. So the main existence claim, the
+construction and its running time rest on the paper.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
+[STATUS.md](STATUS.md) for the statement comparison and the two theorems that rely on native evaluation.
 
 ## Licence
 
