@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research draft when using the result or the programs."
+title: "A sharp two-thirds bound for k-stable roommate matchings"
+type: software
+authors:
+  - alias: "dIHlHIb"
+version: "1.0.0"
+date-released: 2026-12-24
+keywords:
+  - stable roommates
+  - k-stability
+  - matching
+  - majority stability
+license:
+  - MIT
+  - CC-BY-4.0

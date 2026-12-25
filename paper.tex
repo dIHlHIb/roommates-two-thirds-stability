@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.9in,bottom=0.95in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp two-thirds bound for k-stable roommate matchings},pdfauthor={dIHlHIb}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\title{A sharp two-thirds bound for $k$-stable roommate matchings}
+\author{dIHlHIb}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A matching of $n$ agents is $k$-stable if no other matching is strictly
+preferred by at least $k$ agents. Aziz, Cs\'aji and Cseh showed that in the
+roommates model a matching always exists against which at most $5n/6$ agents
+can gain at once, and asked about the range between $2/3$ and $5/6$. We prove
+that $\lfloor 2n/3\rfloor$ is always attainable, with ties and incomplete
+lists allowed, and that this value is best possible for every $n\neq2$.
+The constant $2/3$ as a lower bound is already implicit in their hardness proof. A
+matching with this guarantee is found in $O(n^3)$ time. So for $k=cn$ with
+$c>2/3$ the answer to the existence question is always yes. The case
+$k=2n/3$ stays open.
+\end{abstract}
+
+\section{Question and result}
+
+In the roommates model each of $n$ agents ranks a subset of the other agents.
+Acceptability is mutual, ties are allowed, and every acceptable partner is
+better than being alone. A matching may leave agents single, and $n$ may be
+odd. For matchings $M,N$ of an instance $I$ write
+\[
+ g(N,M)=\bigl|\{i: N(i)\succ_i M(i)\}\bigr|,\qquad
+ b(I)=\min_{M}\max_{N} g(N,M).
+\]
+A matching $M$ is \emph{$k$-stable} if $g(N,M)<k$ for every matching $N$.
+Agents who lose in $N$ are not counted against it, so an edge of $N$
+contributes a gain even if only one of its ends gains.
+
+\step{Prior work.}
+The notion is due to Aziz, Cs\'aji and Cseh~\cite{ACC}, extending majority
+stability of Thakur~\cite{Th}. For roommates with ties and incomplete lists they
+construct, from a stable partition of Tan~\cite{Tan}, a matching against which
+at most $5n/6$ agents gain (their Theorem~6.2). They prove NP-completeness of
+the existence question for $k=cn$ with fixed $c<2/3$ (Theorem~6.4), padding
+with cyclic triangles, in each of which two of three agents can always gain.
+\emph{Thus the constant $2/3$ as a lower bound is already implicit in their
+work.} For $2/3\le c<5/6$ they conjecture polynomial solvability, being
+``unable to find even a single no-instance''~\cite[p.~5:22]{ACC}.
+The same word ``$k$-stable'' is also used, for example by Fanelli and
+Moscardelli~\cite{FM}, for matchings without a blocking \emph{pair} whose two
+members both improve by at least $k$ ranks. That is a different question. Huang and Kavitha~\cite{HK} study matchings in
+this model through the ratio of votes for and against them.
+
+\begin{theorem}\label{main}
+For every $n\ge1$ the maximum of $b(I)$ over all instances with $n$ agents is
+\[
+ B(n)=\begin{cases}0,& n=2,\\ \lfloor 2n/3\rfloor,& n\neq 2.\end{cases}
+\]
+The maximum is attained by strict complete lists. For every instance, with ties
+and incomplete lists allowed, a matching $M$ with $g(N,M)\le\lfloor2n/3\rfloor$
+for all $N$ can be constructed in $O(n^3)$ time, together with a certificate
+that can be checked in $O(n^2)$ time.
+\end{theorem}
+
+\begin{corollary}
+A $k$-stable matching exists whenever $k\ge\lfloor2n/3\rfloor+1$. In
+particular, for $k=cn$ integral and $c>2/3$, every instance is a yes-instance.
+For every $c$ with $0<c<2/3$ and every $n\neq2$ with $n\ge \frac{2/3}{2/3-c}$ there is an instance on $n$
+agents without a $\lceil cn\rceil$-stable matching.
+\end{corollary}
+\begin{proof}
+An integer $k>2n/3$ is at least $\lfloor2n/3\rfloor+1$. For the second part,
+$(2/3-c)n\ge 2/3$ gives $cn\le (2n-2)/3\le\lfloor2n/3\rfloor$, hence
+$\lceil cn\rceil\le\lfloor 2n/3\rfloor=B(n)$, and an instance with $b(I)=B(n)$ has
+no $\lceil cn\rceil$-stable matching.
+\end{proof}
+
+At $k=2n/3$ exactly, both answers occur: one cyclic triangle has no $2$-stable
+matching, while three agents of whom two rank each other first have one. We do
+not settle the complexity of this boundary case, which belongs to the range
+of the conjecture. The source is not uniform there: Table~3 of~\cite{ACC}
+lists $c\le2/3$ as NP-complete, while Theorem~6.4 is stated for $c<2/3$.
+
+\section{A certificate}
+
+Until Section~\ref{proj} all lists are strict and complete and $n\ge2$.
+
+\begin{lemma}\label{cert}
+Let $M$ be a matching and $L$ a set of agents such that for all $a\in L$ and
+all $b$
+\begin{equation}
+ b\succ_a M(a)\ \Longrightarrow\ b\notin L\ \text{ and }\ M(b)\succ_b a.\tag{1}
+\end{equation}
+Then $g(N,M)\le n-|L|$ for every matching $N$.
+\end{lemma}
+\begin{proof}
+Let $ab\in N$. If an end in $L$ gains, then by (1) the other end is outside $L$
+and does not gain. So an edge with both ends in $L$ gives no gain, an edge
+with one end in $L$ gives at most one, and any edge gives at most two. In each
+case the number of gains is at most the number of ends outside $L$. Agents
+left single by $N$ do not gain. Sum over the edges of $N$.
+\end{proof}
+
+We need $|L|\ge\lceil n/3\rceil$. For the construction an agent may hold two
+partners for a while.
+
+\step{Stars.} Let $C$ be a set of \emph{centres}. Each $c\in C$ has a set $A_c$ of one
+or two \emph{leaves}. The sets $A_c$ are disjoint from each other and from $C$. A leaf
+$a\in A_c$ has $m(a)=c$. An agent that is neither a centre nor a leaf is
+\emph{free}. We require for every leaf $a$ and every agent $b$
+\begin{equation}
+ b\succ_a m(a)\ \Longrightarrow\ b\in C\ \text{ and }\ u\succ_b a\ \text{ for all }u\in A_b.\tag{2}
+\end{equation}
+Nothing is required of free agents. The empty collection satisfies (2).
+
+\begin{lemma}\label{stars}
+From stars satisfying \textup{(2)} with $3|C|\ge n$ one obtains a matching $M$ with
+$g(N,M)\le\lfloor2n/3\rfloor$ for all $N$.
+\end{lemma}
+\begin{proof}
+Match each centre to its favourite leaf, leave everyone else single, and let
+$L$ be the set of matched leaves. If $a\in L$ prefers $b$ to $M(a)=m(a)$, then
+$b\in C$, so $b\notin L$, and $M(b)\in A_b$ gives $M(b)\succ_b a$. This is (1).
+By Lemma~\ref{cert} at most $n-|C|\le n-\lceil n/3\rceil=\lfloor2n/3\rfloor$
+agents gain.
+\end{proof}
+
+\section{Growing the stars}\label{grow}
+
+Let $r=|C|$ and let $h$ be the number of leaves. We show that if $3r<n$, then
+stars satisfying (2) can be changed into stars satisfying (2) with larger
+$r+h$. As $r+h\le n$, at most $n$ rounds lead to $3r\ge n$.
+
+Fix a round with $3r<n$. There are at least two noncentres. For a noncentre
+$x$ let $f(x)$ be its favourite \emph{other} noncentre. Say that $x$
+is \emph{willing} to move to a centre $c$ if
+\begin{equation}
+ c\succ_x m(x)\ \text{ when $x$ is a leaf},\qquad c\succ_x f(x)\ \text{ when $x$ is free}.\tag{3}
+\end{equation}
+By (2) each leaf has $m(x)\succ_x f(x)$.
+
+\step{Preparation.}
+While some free $x$ is willing to move to a centre that prefers $x$ to its
+worst leaf, let $c$ be the best such centre for $x$. If $c$ has one leaf, add
+$x$ as a second leaf. If it has two, replace the worse one by $x$, and the
+replaced agent becomes free. The comparison with the worst leaf is required also
+when $c$ has only one leaf.
+
+This keeps (2). Indeed, $c\succ_x f(x)$, so every agent $b$ that $x$ prefers to $c$
+is a centre. Since $c$ was the best choice for $x$, such a $b$ prefers all its leaves to $x$. For
+the other leaves note that the worst leaf of $c$ in its order stays the same or
+improves. For the same reason a centre that prefers all its leaves to some agent
+keeps doing so, also for an agent it has just replaced. So the process stops: each
+agent runs through its list once, and an initial leaf that is replaced starts at the top
+of its list. The sum $r+h$ does not decrease. At the end, using (2) for leaves,
+every noncentre $x$ and every centre $c$ satisfy
+\begin{equation}
+ x\text{ willing to move to }c\ \Longrightarrow\ u\succ_c x\ \text{ for all }u\in A_c.\tag{4}
+\end{equation}
+
+\step{Easy growth.}
+Suppose some free $x$ has $y=f(x)$ free, or $y=f(x)$ is a leaf of a star with
+two leaves. In the second case remove $y$ from that star. Make $y$ a centre with
+the single leaf $x$. Every agent that $x$ prefers to $y$ is an old centre, and (4)
+gives (2) for $x$. All other leaves preferred their centres to the old noncentre
+$y$, so (2) persists for them. The sum $r+h$ grows by two or by one.
+
+\step{Two free agents with one favourite.}
+Otherwise $f(x)$ is the only leaf of some centre for every free $x$. Let $s$ be
+the number of centres with one leaf. Then $h=2r-s$, and the number of free
+agents is
+\[
+ n-r-h=(n-3r)+s>s .
+\]
+So two distinct free agents $p,q$ have $f(p)=f(q)=y$, where $y$ is the only
+leaf of a centre~$c_0$. We want to make $y$ a centre, and $c_0$ needs a new leaf.
+
+\step{Repair.}
+Remove $y$ from $c_0$, so that $c_0$ is empty, and set $y$ aside. During the repair the set
+$C$ and all values $f$ stay as they were, and $y$ may not move. We
+keep (4) for all noncentres other than $y$ and all nonempty centres. Let $c$ be
+the empty centre. Among the noncentres $a\neq y$ willing to move to $c$ take the
+one that $c$ likes best. If there is none, the repair ends with $c$ empty.
+Otherwise move $a$ to $c$. If $a$ was free, or was one of two leaves of its former
+centre, the repair ends with no empty centre. If $a$ was the only leaf of
+its former centre, that centre is now the only empty one, and we repeat.
+
+A move strictly improves the position of $a$, measured from $f(a)$ if $a$ was free. So
+$a$ becomes willing to move to fewer centres, and nobody else's willingness
+changes. The new leaf of $c$ is preferred by $c$ to everybody who is still willing to move
+there. A centre that keeps one of its two leaves still satisfies (4). Hence (4)
+is kept, even if a centre becomes empty several times. The process ends
+because every move strictly improves the position of one agent and no position gets worse.
+
+\step{Completion.}
+If the repair ends with an empty centre $c$, remove $c$ from $C$, and it becomes
+free. Then make $y$ a centre whose leaves are those of $p,q$ that are still free. At most
+one of them has moved, since the repair ends when a free agent moves.
+
+We check (2) for the new stars. Let $a$ be a leaf other than a new leaf of $y$.
+It prefers $m(a)$ to every old noncentre other than itself, in particular to $y$. If a centre $c$
+was removed, $a$ does not prefer $c$ to $m(a)$, since it was not willing to move to
+$c$ at the end. For the other old centres (2) follows from (4). Now let $a$ be a
+new leaf of $y=f(a)$. Every agent it prefers to $y$ is an old centre to which $a$ is
+willing to move. This is not the removed centre, and (4) gives (2) again.
+
+\step{Count.}
+Compare with the situation just before $y$ was removed from $c_0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|c}
+End of the repair & change of $r$ & change of $h$\\
+\hline
+a centre stays empty and is removed & $0$ & $+1$\\
+a star with two leaves supplies one & $+1$ & $+1$\\
+a free agent moves & $+1$ & $+1$ or $+2$
+\end{tabular}
+\end{center}
+In the first two cases both $p$ and $q$ are still free. In the third case the sum depends on whether
+the free agent that moved is one of $p,q$. In all cases $r+h$ grows.
+
+\begin{remark}
+The limit of two leaves matters. With three leaves allowed, four agents three of
+whom rank the fourth first could form one star, and only one leaf could be
+kept, while two are needed.
+\end{remark}
+
+\step{Running time.}
+Store the lists and the inverse ranks. A round computes all $f(x)$ in $O(n^2)$
+time. In the preparation every agent scans its list forward at most once,
+or once from the top if it was a leaf, because refusals persist. In the repair every centre scans its list forward at
+most once: an agent skipped there stays unwilling, and one that was chosen and
+left later did so for a better centre. So a round takes $O(n^2)$ time, and
+the construction takes $O(n^3)$ time and $O(n^2)$ space.
+
+\section{Ties, incomplete lists and small sizes}\label{proj}
+
+Given any instance, break all ties arbitrarily and append the unacceptable
+agents to each list in any strict order. Construct $M$ and $L$ for these lists and
+delete from $M$ all unacceptable pairs, which gives $M'$. Let $ab$ be an
+acceptable pair such that $a$ strictly prefers $b$ to $M'(a)$ in the original
+instance. Then $a$ prefers $b$ to $M(a)$ in the completed lists: strict
+preferences were kept, and a deleted partner is ranked below every acceptable
+one. So the number of gains on each acceptable edge is still at most the number of
+its ends outside $L$, and Lemma~\ref{cert} holds for $M'$ with the same $L$, even
+if some members of $L$ are now single. The certificate to check is this
+inequality on every acceptable edge. Condition (1) itself may fail when
+there are ties.
+
+One may then add acceptable pairs of single agents to $M'$ greedily. This only
+improves the position of some agents, so no $g(N,M')$ grows. For $n=1$ nothing is to be
+shown. For $n=2$ pair the two agents if they are acceptable, so nobody can gain.
+This proves the upper bounds in Theorem~\ref{main}.
+
+\section{Lower bound}
+
+Take a directed cycle on three or five agents. Each agent ranks its successor
+first, its predecessor second, and all others below in any strict order.
+
+\emph{Triangle}~\cite{ACC}. If $M$ contains an edge of the triangle, label it $01$ along the
+direction of the cycle. In the alternative $12$ agent $1$ goes from its second to its first choice and agent $2$ gets
+its second choice, having had neither. If $M$ contains no edge of the triangle, both ends of any edge of
+the triangle gain. So two agents gain.
+
+\emph{Five-cycle.} If $M$ contains two edges of the cycle, label them $01$ and
+$23$ along the direction, so that $4$ has neither of its first two choices. The
+alternative $12,34$ improves $1$, $3$ and $4$. If $M$ contains only the
+edge $01$, the same alternative improves $1,2,3,4$. If $M$ contains no edge of
+the cycle, any two disjoint edges of it improve four agents. So at least three
+agents gain.
+
+For $n=3t$ take $t$ triangles, for $n=3t+1$ add one agent with an arbitrary
+list, and for $n=3t+2$ with $t\ge1$ take one five-cycle and $t-1$ triangles. The
+alternatives use only edges inside the groups, so together they form one
+matching, even when $M$ has edges between groups. The gains add up to at
+least $2t$, $2t$ and $2t+1$, that is, to $\lfloor2n/3\rfloor$. This proves
+Theorem~\ref{main}.\qed
+
+\section{An example, and the finite checks}
+
+Here is a round with seven agents in which a vacancy moves. Prefixes of the lists are
+shown, best first, and the rest is arbitrary.
+\begin{center}
+\begin{tabular}{l@{\qquad}l@{\qquad}l@{\qquad}l}
+$0:\ 5,3$ & $1:\ 5,6,0$ & $2:\ 0,4$ & $3:\ 6,0$\\
+$4:\ 5,6,2$ & $5:\ 0,6,2,3,1,4$ & $6:\ 0,1,2,4,3$ &
+\end{tabular}
+\end{center}
+Let the centres be $5$ with leaf $0$, and $6$ with leaves $1$ and $4$. Then (2) and (4) hold, and
+the free agents $2$ and $3$ both have $f=0$. Remove $0$ from $5$. Agents $1$ and $4$ are willing to move to $5$,
+which prefers $1$. So $1$ moves to $5$, and $6$ keeps $4$. Now $0$ becomes a centre with leaves $2,3$. The
+final matching is $15,\,46,\,03$, and at most four agents can gain in any alternative.
+
+The proof does not depend on computation. The accompanying programs test the
+construction against exact best alternatives. The inputs include all weak orders on all
+acceptability graphs for $n\le4$, all strict complete lists for $n=5$, and random
+lists with ties and omissions. A second program, written from the text
+alone, asserts (2), (4) and the growth of $r+h$ at every step. It also
+finds that the largest $b(I)$ over all strict complete lists with $n=5$ is $3$, without using the construction. The
+lower-bound examples up to $n=9$ are compared with every possible starting matching.
+
+\section{Limits}
+
+The bound is a worst-case guarantee. The matching found need not minimise the number of
+possible gains on a given instance. The complexity for $k=2n/3$ is open here.
+The literature was searched in December 2026 and no earlier proof of the
+upper bound was found. Such a search cannot exclude one.
+
+\step{Disclosure.}
+The proofs, programs and text were produced with heavy use of AI systems. There were exactly two independent AI reviews, each of which re-derived the proof. The first also revised the text. No human
+expert and no journal has reviewed this work.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{ACC} H. Aziz, G. Cs\'aji and \'A. Cseh. Computational complexity of
+$k$-stable matchings. \emph{ACM Transactions on Economics and Computation}
+13(1), article~5, 2025. \url{https://doi.org/10.1145/3708507}
+\bibitem{FM} A. Fanelli and L. Moscardelli. Approximately stable matching.
+\emph{ECAI 2025}. \url{https://doi.org/10.3233/FAIA251234}
+\bibitem{HK} C.-C. Huang and T. Kavitha. Near-popular matchings in the
+roommates problem. \emph{SIAM Journal on Discrete Mathematics} 27(1):43--62, 2013. \url{https://doi.org/10.1137/110852838}
+\bibitem{Tan} J. J. M. Tan. A necessary and sufficient condition for the existence
+of a complete stable matching. \emph{Journal of Algorithms} 12:154--178, 1991.
+\bibitem{Th} A. Thakur. Combining social choice and matching theory to understand institutional stability. In \emph{Proceedings of the 25th Annual ISNIE/SIOE Conference}, 2021.
+\end{thebibliography}
+\end{document}
