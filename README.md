@@ -56,20 +56,30 @@ cc -O2 -o independent independent.c && ./independent
 
 - The case k = 2n/3 exactly is not settled. Both yes- and no-instances exist there, so this part of the conjecture stays open.
 - The bound is a worst case. The matching found need not be the best one for a given instance.
-- The existence proof is on paper and not formally verified. Lean covers only the parts named below. The programs check
-  small cases only.
+- The existence theorem is proved in the paper and in Lean. The running time in machine steps is proved only in the paper. The programs check small cases only.
 - Proofs, programs and text were produced with heavy use of AI systems. There was no human review and no journal review.
   There were exactly two independent AI reviews, each of which re-derived the proof. The first also revised the text.
 
-## Partial Lean proof
+## Lean coverage
 
-Lean proves the lower bound: for every n except 2 there is an instance in which every matching can be improved for at least
-floor(2n/3) people at once. It proves the value 0 for n = 2. It also proves that a certificate of the stated kind guarantees at
-most floor(2n/3) gains. It does **not** prove that every instance has such a certificate. So the main existence claim, the
-construction and its running time rest on the paper.
+[`Room.main`](lean/Main.lean) proves the exact worst-case value for every n ≥ 1, including 0 for n = 2. It proves that
+a matching with a certificate exists for every instance with ties and incomplete lists, and that strict complete lists
+attain the bound. Lean also proves the integer stability thresholds. Both finite cycles are checked in the kernel.
 
-Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
-[STATUS.md](STATUS.md) for the statement comparison and the two theorems that rely on native evaluation.
+The Lean proof uses a **variant** of the paper's construction that works directly with ties. For n ≥ 3, Lean proves
+that there exists a run yielding the matching and certificate in at most n rounds, with at most 2n³ preference entries
+consumed across both scans. For n = 1 or 2 the proof gives the matching directly.
+The counts exclude choosing the next row, bookkeeping and machine time. Only the paper argues the O(n³) running time.
+
+Lean proves the [certificate verifier](lean/Algorithm.lean) correct and gives a count of at most 3n² table entries.
+The proof does not model machine time. The O(n²) running-time argument is in the paper only. Lean does not verify
+the Python or C programs.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. The script rebuilds every
+module and compares the sorted [axiom reports](lean/AXIOMS.txt) exactly. See [STATUS.md](STATUS.md) for the precise
+statements and what the counts include.
+
+The formalization was written with heavy use of AI systems. No human expert or journal has reviewed this work.
 
 ## Licence
 

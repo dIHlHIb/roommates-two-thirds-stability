@@ -136,7 +136,7 @@ theorem validated {n k p} (h : table n k p = true) : Forces n k := by
   intro i hi; unfold vote; rw [e i hi]; exact Nat.le_refl _
 
 theorem triangle : Forces 3 2 := validated (p:=cycleScore 3) (by decide +kernel)
-theorem five : Forces 5 3 := validated (p:=cycleScore 5) (by native_decide)
+theorem five : Forces 5 3 := validated (p:=cycleScore 5) (by decide +kernel)
 
 theorem sharp (n : Nat) (ne : n ≠ 2) : Forces n (2*n/3) := by
   induction n using Nat.strongRecOn with
