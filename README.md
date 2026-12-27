@@ -54,7 +54,7 @@ cc -O2 -o independent independent.c && ./independent
 
 ## Limits
 
-- The case k = 2n/3 exactly is not settled. Both yes- and no-instances exist there, so this part of the conjecture stays open.
+- The case k = 2n/3 exactly is not settled in this paper. Both yes- and no-instances exist there. The later draft [Roommate matchings at the exact two-thirds threshold](https://github.com/dIHlHIb/roommates-exact-two-thirds-hardness) proves that deciding it is NP-complete.
 - The bound is a worst case. The matching found need not be the best one for a given instance.
 - The existence theorem is proved in the paper and in Lean. The running time in machine steps is proved only in the paper. The programs check small cases only.
 - Proofs, programs and text were produced with heavy use of AI systems. There was no human review and no journal review.
